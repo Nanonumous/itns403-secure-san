@@ -14,7 +14,7 @@ The disk is protected by five security layers, watched by an intrusion detection
 | Item | Where |
 |---|---|
 | Report | [docs/ITNS403_SAN_Report.pdf](docs/ITNS403_SAN_Report.pdf) |
-| Demo video | *Link will be added* |
+| Demo video | [Google Drive folder](https://drive.google.com/drive/folders/18c1CCTaVnVgvaIZ5Vo5_0mKG_3fPSdkm) |
 | Shared 20 GB disk | *Link will be added* (Google Drive, too large for git) |
 | Proposal | [docs/Nasreldin_202201444_ITNS403_Proposal.pdf](docs/Nasreldin_202201444_ITNS403_Proposal.pdf) |
 
