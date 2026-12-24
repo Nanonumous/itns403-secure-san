@@ -1,0 +1,13 @@
+# ITNS403 custom Suricata rules — SAN segments (sensor: storage server ens37/ens38)
+# Authorized iSCSI initiators: 10.10.10.20 (Path A), 10.10.20.20 (Path B). Target: 10.10.10.10 / 10.10.20.10.
+alert tcp ![10.10.10.20,10.10.20.20] any -> [10.10.10.10,10.10.20.10] 3260 (msg:"ITNS403 iSCSI connection attempt from unauthorized host"; flow:to_server; flags:S,12; classtype:attempted-recon; sid:4030001; rev:1;)
+alert tcp ![10.10.10.20,10.10.20.20] any -> [10.10.10.10,10.10.20.10] 3260 (msg:"ITNS403 iSCSI SendTargets discovery from unauthorized host"; flow:to_server,established; content:"SendTargets="; classtype:attempted-recon; sid:4030002; rev:1;)
+# iSCSI Login Response (opcode 0x23) with Status-Class 0x02 (initiator error: auth failure / not authorized / not found)
+alert tcp [10.10.10.10,10.10.20.10] 3260 -> any any (msg:"ITNS403 iSCSI login REJECTED by target (authentication/authorization failure)"; flow:from_server,established; content:"|23|"; offset:0; depth:1; byte_test:1,=,2,36; classtype:attempted-user; sid:4030003; rev:1;)
+alert tcp any any -> [10.10.10.10,10.10.20.10] 3260 (msg:"ITNS403 iSCSI login with CHAP authentication"; flow:to_server,established; content:"AuthMethod="; content:"CHAP"; within:20; classtype:misc-activity; sid:4030004; rev:1; threshold:type limit, track by_src, count 1, seconds 60;)
+# Reconnaissance against SAN hosts
+alert tcp any any -> [10.10.10.0/24,10.10.20.0/24] any (msg:"ITNS403 possible TCP SYN port scan against SAN"; flow:stateless; flags:S,12; threshold:type threshold, track by_src, count 15, seconds 10; classtype:attempted-recon; sid:4030010; rev:1;)
+alert tcp any any -> [10.10.10.0/24,10.10.20.0/24] any (msg:"ITNS403 NULL scan against SAN"; flow:stateless; flags:0; classtype:attempted-recon; sid:4030011; rev:1;)
+alert tcp any any -> [10.10.10.0/24,10.10.20.0/24] any (msg:"ITNS403 XMAS scan against SAN"; flow:stateless; flags:FPU,12; classtype:attempted-recon; sid:4030012; rev:1;)
+alert icmp 10.10.30.0/24 any -> [10.10.10.0/24,10.10.20.0/24] any (msg:"ITNS403 ICMP from security-testing network reached SAN"; itype:8; threshold:type limit, track by_src, count 1, seconds 60; classtype:misc-activity; sid:4030020; rev:1;)
+alert tcp 10.10.30.0/24 any -> [10.10.10.0/24,10.10.20.0/24] any (msg:"ITNS403 TCP from security-testing network reached SAN"; flow:to_server; flags:S,12; classtype:policy-violation; sid:4030021; rev:1;)

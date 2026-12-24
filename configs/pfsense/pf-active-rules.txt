@@ -1,0 +1,106 @@
+scrub from any to <vpn_networks> fragment no reassemble
+scrub from <vpn_networks> to any fragment no reassemble
+scrub on em0 inet all fragment reassemble
+scrub on em0 inet6 all fragment reassemble
+scrub on em2 inet all fragment reassemble
+scrub on em2 inet6 all fragment reassemble
+scrub on em1 inet all fragment reassemble
+scrub on em1 inet6 all fragment reassemble
+scrub on em3 inet all fragment reassemble
+scrub on em3 inet6 all fragment reassemble
+anchor "openvpn/*" all
+anchor "ipsec/*" all
+block drop in log quick inet6 from any to <_nat64reserved_> label "descr=Block NAT64 for non-global IPv4" ridentifier 1000000001
+block drop out log quick inet6 from any to <_nat64reserved_> label "descr=Block NAT64 for non-global IPv4" ridentifier 1000000002
+block drop in log quick inet from 169.254.0.0/16 to any label "descr=Block IPv4 link-local" ridentifier 1000000101
+block drop in log quick inet from any to 169.254.0.0/16 label "descr=Block IPv4 link-local" ridentifier 1000000102
+block drop in log inet all label "descr=Default deny rule IPv4" label "tags=ruleset:93e26cf2de065fd3" ridentifier 1000000103
+block drop out log inet all label "descr=Default deny rule IPv4" label "tags=ruleset:93e26cf2de065fd3" ridentifier 1000000104
+block drop in log inet6 all label "descr=Default deny rule IPv6" label "tags=ruleset:93e26cf2de065fd3" ridentifier 1000000105
+block drop out log inet6 all label "descr=Default deny rule IPv6" label "tags=ruleset:93e26cf2de065fd3" ridentifier 1000000106
+pass quick inet6 proto ipv6-icmp all icmp6-type unreach keep state (if-bound) label "descr=ICMPv6 operation" ridentifier 1000000107
+pass quick inet6 proto ipv6-icmp all icmp6-type toobig keep state (if-bound) label "descr=ICMPv6 operation" ridentifier 1000000107
+pass quick inet6 proto ipv6-icmp all icmp6-type neighbrsol keep state (if-bound) label "descr=ICMPv6 operation" ridentifier 1000000107
+pass quick inet6 proto ipv6-icmp all icmp6-type neighbradv keep state (if-bound) label "descr=ICMPv6 operation" ridentifier 1000000107
+pass out quick inet6 proto ipv6-icmp from fe80::/10 to fe80::/10 icmp6-type echorep keep state (if-bound) label "descr=ICMPv6 operation" ridentifier 1000000108
+pass out quick inet6 proto ipv6-icmp from fe80::/10 to fe80::/10 icmp6-type routersol keep state (if-bound) label "descr=ICMPv6 operation" ridentifier 1000000108
+pass out quick inet6 proto ipv6-icmp from fe80::/10 to fe80::/10 icmp6-type routeradv keep state (if-bound) label "descr=ICMPv6 operation" ridentifier 1000000108
+pass out quick inet6 proto ipv6-icmp from fe80::/10 to fe80::/10 icmp6-type neighbrsol keep state (if-bound) label "descr=ICMPv6 operation" ridentifier 1000000108
+pass out quick inet6 proto ipv6-icmp from fe80::/10 to fe80::/10 icmp6-type neighbradv keep state (if-bound) label "descr=ICMPv6 operation" ridentifier 1000000108
+pass out quick inet6 proto ipv6-icmp from fe80::/10 to ff02::/16 icmp6-type echorep keep state (if-bound) label "descr=ICMPv6 operation" ridentifier 1000000109
+pass out quick inet6 proto ipv6-icmp from fe80::/10 to ff02::/16 icmp6-type routersol keep state (if-bound) label "descr=ICMPv6 operation" ridentifier 1000000109
+pass out quick inet6 proto ipv6-icmp from fe80::/10 to ff02::/16 icmp6-type routeradv keep state (if-bound) label "descr=ICMPv6 operation" ridentifier 1000000109
+pass out quick inet6 proto ipv6-icmp from fe80::/10 to ff02::/16 icmp6-type neighbrsol keep state (if-bound) label "descr=ICMPv6 operation" ridentifier 1000000109
+pass out quick inet6 proto ipv6-icmp from fe80::/10 to ff02::/16 icmp6-type neighbradv keep state (if-bound) label "descr=ICMPv6 operation" ridentifier 1000000109
+pass in quick inet6 proto ipv6-icmp from fe80::/10 to fe80::/10 icmp6-type echoreq keep state (if-bound) label "descr=ICMPv6 operation" ridentifier 1000000110
+pass in quick inet6 proto ipv6-icmp from fe80::/10 to fe80::/10 icmp6-type routersol keep state (if-bound) label "descr=ICMPv6 operation" ridentifier 1000000110
+pass in quick inet6 proto ipv6-icmp from fe80::/10 to fe80::/10 icmp6-type routeradv keep state (if-bound) label "descr=ICMPv6 operation" ridentifier 1000000110
+pass in quick inet6 proto ipv6-icmp from fe80::/10 to fe80::/10 icmp6-type neighbrsol keep state (if-bound) label "descr=ICMPv6 operation" ridentifier 1000000110
+pass in quick inet6 proto ipv6-icmp from fe80::/10 to fe80::/10 icmp6-type neighbradv keep state (if-bound) label "descr=ICMPv6 operation" ridentifier 1000000110
+pass in quick inet6 proto ipv6-icmp from ff02::/16 to fe80::/10 icmp6-type echoreq keep state (if-bound) label "descr=ICMPv6 operation" ridentifier 1000000111
+pass in quick inet6 proto ipv6-icmp from ff02::/16 to fe80::/10 icmp6-type routersol keep state (if-bound) label "descr=ICMPv6 operation" ridentifier 1000000111
+pass in quick inet6 proto ipv6-icmp from ff02::/16 to fe80::/10 icmp6-type routeradv keep state (if-bound) label "descr=ICMPv6 operation" ridentifier 1000000111
+pass in quick inet6 proto ipv6-icmp from ff02::/16 to fe80::/10 icmp6-type neighbrsol keep state (if-bound) label "descr=ICMPv6 operation" ridentifier 1000000111
+pass in quick inet6 proto ipv6-icmp from ff02::/16 to fe80::/10 icmp6-type neighbradv keep state (if-bound) label "descr=ICMPv6 operation" ridentifier 1000000111
+pass in quick inet6 proto ipv6-icmp from fe80::/10 to ff02::/16 icmp6-type echoreq keep state (if-bound) label "descr=ICMPv6 operation" ridentifier 1000000112
+pass in quick inet6 proto ipv6-icmp from fe80::/10 to ff02::/16 icmp6-type routersol keep state (if-bound) label "descr=ICMPv6 operation" ridentifier 1000000112
+pass in quick inet6 proto ipv6-icmp from fe80::/10 to ff02::/16 icmp6-type routeradv keep state (if-bound) label "descr=ICMPv6 operation" ridentifier 1000000112
+pass in quick inet6 proto ipv6-icmp from fe80::/10 to ff02::/16 icmp6-type neighbrsol keep state (if-bound) label "descr=ICMPv6 operation" ridentifier 1000000112
+pass in quick inet6 proto ipv6-icmp from fe80::/10 to ff02::/16 icmp6-type neighbradv keep state (if-bound) label "descr=ICMPv6 operation" ridentifier 1000000112
+pass in quick inet6 proto ipv6-icmp from :: to ff02::/16 icmp6-type echoreq keep state (if-bound) label "descr=ICMPv6 operation" ridentifier 1000000113
+pass in quick inet6 proto ipv6-icmp from :: to ff02::/16 icmp6-type routersol keep state (if-bound) label "descr=ICMPv6 operation" ridentifier 1000000113
+pass in quick inet6 proto ipv6-icmp from :: to ff02::/16 icmp6-type routeradv keep state (if-bound) label "descr=ICMPv6 operation" ridentifier 1000000113
+pass in quick inet6 proto ipv6-icmp from :: to ff02::/16 icmp6-type neighbrsol keep state (if-bound) label "descr=ICMPv6 operation" ridentifier 1000000113
+pass in quick inet6 proto ipv6-icmp from :: to ff02::/16 icmp6-type neighbradv keep state (if-bound) label "descr=ICMPv6 operation" ridentifier 1000000113
+block drop log quick inet proto tcp from any port = 0 to any label "descr=Block traffic from port 0" ridentifier 1000000114
+block drop log quick inet proto udp from any port = 0 to any label "descr=Block traffic from port 0" ridentifier 1000000114
+block drop log quick inet proto tcp from any to any port = 0 label "descr=Block traffic to port 0" ridentifier 1000000115
+block drop log quick inet proto udp from any to any port = 0 label "descr=Block traffic to port 0" ridentifier 1000000115
+block drop log quick inet6 proto tcp from any port = 0 to any label "descr=Block traffic from port 0" ridentifier 1000000116
+block drop log quick inet6 proto udp from any port = 0 to any label "descr=Block traffic from port 0" ridentifier 1000000116
+block drop log quick inet6 proto tcp from any to any port = 0 label "descr=Block traffic to port 0" ridentifier 1000000117
+block drop log quick inet6 proto udp from any to any port = 0 label "descr=Block traffic to port 0" ridentifier 1000000117
+block drop log quick from <snort2c> to any label "descr=Block snort2c hosts" ridentifier 1000000118
+block drop log quick from any to <snort2c> label "descr=Block snort2c hosts" ridentifier 1000000119
+block drop in log quick proto tcp from <sshguard> to (self) port = ssh label "descr=sshguard" ridentifier 1000000301
+block drop in log quick proto tcp from <sshguard> to (self) port = https label "descr=GUI Lockout" ridentifier 1000000351
+block drop in log quick from <virusprot> to any label "descr=virusprot overload table" ridentifier 1000000400
+block drop out quick proto udp from any port = bootps to any port = bootpc label "descr=Prevent routing dhcp responses" ridentifier 1000000451 tagged dhcpin
+pass in quick on em0 proto udp from any port = bootps to any port = bootpc no state label "descr=allow dhcp replies in WAN" ridentifier 1000000461 tag dhcpin
+pass out quick on em0 proto udp from any port = bootpc to any port = bootps no state label "descr=allow dhcp client out WAN" ridentifier 1000000462
+pass in quick on em0 inet6 proto udp from fe80::/10 port = dhcpv6-client to fe80::/10 port = dhcpv6-client keep state (if-bound) label "descr=allow dhcpv6 client in WAN" ridentifier 1000000463
+pass in quick on em0 proto udp from any port = dhcpv6-server to any port = dhcpv6-client keep state (if-bound) label "descr=allow dhcpv6 client in WAN" ridentifier 1000000464
+pass out quick on em0 proto udp from any port = dhcpv6-client to any port = dhcpv6-server keep state (if-bound) label "descr=allow dhcpv6 client out WAN" ridentifier 1000000465
+block drop in log quick on em0 from <bogons> to any label "descr=block bogon IPv4 networks from WAN" ridentifier 11001
+block drop in log quick on em0 from <bogonsv6> to any label "descr=block bogon IPv6 networks from WAN" ridentifier 11002
+block drop in log on ! em0 inet from 192.168.89.0/24 to any label "descr=antispoof protection" ridentifier 1000001471
+block drop in log on em0 inet6 from fe80::20c:29ff:fe94:95db to any label "descr=antispoof protection" ridentifier 1000001471
+block drop in log inet from 192.168.89.140 to any label "descr=antispoof protection" ridentifier 1000001471
+block drop in log on ! em2 inet from 10.10.30.0/24 to any label "descr=antispoof protection" ridentifier 1000002521
+block drop in log on em2 inet6 from fe80::20c:29ff:fe94:95ef to any label "descr=antispoof protection" ridentifier 1000002521
+block drop in log inet from 10.10.30.1 to any label "descr=antispoof protection" ridentifier 1000002521
+block drop in log on ! em1 inet from 10.10.10.0/24 to any label "descr=antispoof protection" ridentifier 1000003571
+block drop in log on em1 inet6 from fe80::20c:29ff:fe94:95e5 to any label "descr=antispoof protection" ridentifier 1000003571
+block drop in log inet from 10.10.10.1 to any label "descr=antispoof protection" ridentifier 1000003571
+block drop in log on ! em3 inet from 10.10.20.0/24 to any label "descr=antispoof protection" ridentifier 1000004621
+block drop in log on em3 inet6 from fe80::20c:29ff:fe94:95f9 to any label "descr=antispoof protection" ridentifier 1000004621
+block drop in log inet from 10.10.20.1 to any label "descr=antispoof protection" ridentifier 1000004621
+pass in on lo0 inet all flags S/SA keep state (if-bound) label "descr=pass IPv4 loopback" ridentifier 1000004661
+pass out on lo0 inet all flags S/SA keep state (if-bound) label "descr=pass IPv4 loopback" ridentifier 1000004662
+pass in on lo0 inet6 all flags S/SA keep state (if-bound) label "descr=pass IPv6 loopback" ridentifier 1000004663
+pass out on lo0 inet6 all flags S/SA keep state (if-bound) label "descr=pass IPv6 loopback" ridentifier 1000004664
+pass out inet all flags S/SA keep state (if-bound) allow-opts label "descr=let out anything IPv4 from firewall host itself" ridentifier 1000004665
+pass out inet6 all flags S/SA keep state (if-bound) allow-opts label "descr=let out anything IPv6 from firewall host itself" ridentifier 1000004666
+pass out route-to (em0 192.168.89.2) inet from 192.168.89.140 to ! 192.168.89.0/24 flags S/SA keep state (if-bound) allow-opts label "descr=let out anything from firewall host itself" ridentifier 1000004761
+anchor "userrules/*" all
+pass in quick on em0 reply-to (em0 192.168.89.2) inet proto tcp from 192.168.89.1 to 192.168.89.140 port = https flags S/SA keep state (if-bound) label "id=1796849116" label "tags=user_rule" label "descr=ITNS403 mgmt HTTPS from Windows host" ridentifier 1796849116
+pass in quick on em0 reply-to (em0 192.168.89.2) inet proto tcp from 192.168.89.1 to 192.168.89.140 port = ssh flags S/SA keep state (if-bound) label "id=1796849115" label "tags=user_rule" label "descr=ITNS403 mgmt SSH from Windows host" ridentifier 1796849115
+pass in log quick on em2 inet proto icmp from <LAN__NETWORK> to 10.10.10.10 icmp-type echoreq keep state (if-bound) label "id=1796849685" label "tags=user_rule" label "descr=ITNS403 ICMP echo Kali net -> storage SAN_A (routing c..." ridentifier 1796849685
+pass in log quick on em2 inet proto icmp from <LAN__NETWORK> to 10.10.20.10 icmp-type echoreq keep state (if-bound) label "id=1796849686" label "tags=user_rule" label "descr=ITNS403 ICMP echo Kali net -> storage SAN_B (routing c..." ridentifier 1796849686
+block drop in log quick on em2 inet from <LAN__NETWORK> to any label "id=1796849688" label "tags=user_rule" label "descr=ITNS403 default deny testing net (logged)" ridentifier 1796849688
+block drop in log quick on em2 inet6 from <LAN__NETWORK> to any label "id=1796849688" label "tags=user_rule" label "descr=ITNS403 default deny testing net (logged)" ridentifier 1796849688
+block drop in log quick on em1 inet all label "id=1796849689" label "tags=user_rule" label "descr=ITNS403 SAN_A hosts may not initiate via firewall (log..." ridentifier 1796849689
+block drop in log quick on em1 inet6 all label "id=1796849689" label "tags=user_rule" label "descr=ITNS403 SAN_A hosts may not initiate via firewall (log..." ridentifier 1796849689
+block drop in log quick on em3 inet all label "id=1796849690" label "tags=user_rule" label "descr=ITNS403 SAN_B hosts may not initiate via firewall (log..." ridentifier 1796849690
+block drop in log quick on em3 inet6 all label "id=1796849690" label "tags=user_rule" label "descr=ITNS403 SAN_B hosts may not initiate via firewall (log..." ridentifier 1796849690
+anchor "tftp-proxy/*" all

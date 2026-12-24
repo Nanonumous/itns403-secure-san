@@ -1,0 +1,19 @@
+[Unit]
+Description=ITNS403 SAN metrics and path collector
+After=open-iscsi.service multipathd.service
+
+[Service]
+Type=simple
+Group=itns403-dashboard
+UMask=0027
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 /opt/itns403/scripts/monitor/collect.py
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/itns403/metrics
+
+[Install]
+WantedBy=multi-user.target

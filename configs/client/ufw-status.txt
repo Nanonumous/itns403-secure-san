@@ -1,0 +1,16 @@
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+Anywhere on ens37          DENY IN     192.168.1.100              # NileMart lab containment
+22/tcp on ens33            ALLOW IN    192.168.89.1               # Windows WSL management
+192.168.1.50 22/tcp on ens37 ALLOW IN    192.168.1.10               # Monitoring management
+192.168.1.50 80/tcp on ens37 ALLOW IN    192.168.1.0/24             # NileMart HTTP
+192.168.1.50 10050/tcp on ens37 ALLOW IN    192.168.1.10               # Zabbix passive agent
+192.168.89.138 8501/tcp on ens33 ALLOW IN    192.168.89.1               # ITNS403 dashboard from Windows host
+192.168.89.138 514/udp on ens33 ALLOW IN    192.168.89.140             # ITNS403 syslog from pfSense
+192.168.89.138 514/udp on ens33 ALLOW IN    192.168.89.139             # ITNS403 syslog from storage
+

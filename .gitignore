@@ -1,0 +1,20 @@
+# secrets and keys: never commit
+*.env
+*.pem
+*.key
+id_*
+*_ed25519
+# disk images and videos: too large for git
+*.vmdk
+*.7z
+*.7z.*
+*.mp4
+*.mkv
+# test output written by the scripts
+evidence/**
+!evidence/**/
+!evidence/**/.gitkeep
+# python
+__pycache__/
+*.pyc
+.venv/

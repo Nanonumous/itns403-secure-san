@@ -1,0 +1,42 @@
+[Unit]
+Description=ITNS403 SAN metrics and path collector
+After=open-iscsi.service multipathd.service
+
+[Service]
+Type=simple
+Group=itns403-dashboard
+UMask=0027
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 /opt/itns403/scripts/monitor/collect.py
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/itns403/metrics
+
+[Install]
+WantedBy=multi-user.target
+[Unit]
+Description=ITNS403 SAN monitoring dashboard
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=itns403-dashboard
+Group=itns403-dashboard
+WorkingDirectory=/opt/itns403/dashboard
+RuntimeDirectory=itns403-dashboard
+RuntimeDirectoryMode=0700
+Environment=HOME=/run/itns403-dashboard
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/itns403/dashboard/.venv/bin/python -m streamlit run /opt/itns403/dashboard/app.py --server.address=192.168.89.138 --server.port=8501 --server.headless=true --browser.gatherUsageStats=false
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

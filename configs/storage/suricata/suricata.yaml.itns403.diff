@@ -1,0 +1,58 @@
+--- /root/itns403/suricata.yaml.orig	2026-12-09 21:02:29.989997245 +0000
++++ /etc/suricata/suricata.yaml	2026-12-09 21:03:33.636347937 +0000
+@@ -15,7 +15,7 @@
+ vars:
+   # more specific is better for alert accuracy and performance
+   address-groups:
+-    HOME_NET: "[192.168.0.0/16,10.0.0.0/8,172.16.0.0/12]"
++    HOME_NET: "[10.10.10.0/24,10.10.20.0/24]"
+     #HOME_NET: "[192.168.0.0/16]"
+     #HOME_NET: "[10.0.0.0/8]"
+     #HOME_NET: "[172.16.0.0/12]"
+@@ -612,7 +612,13 @@
+ 
+ # Linux high speed capture support
+ af-packet:
+-  - interface: eth0
++  - interface: ens38
++    checksum-checks: no
++    cluster-id: 98
++    cluster-type: cluster_flow
++    defrag: yes
++  - interface: ens37
++    checksum-checks: no
+     # Number of receive threads. "auto" uses the number of cores
+     #threads: auto
+     # Default clusterid. AF_PACKET will load balance packets based on flow.
+@@ -1576,7 +1582,7 @@
+ stream:
+   memcap: 64mb
+   #memcap-policy: ignore
+-  checksum-validation: yes      # reject incorrect csums
++  checksum-validation: no      # reject incorrect csums
+   #midstream: false
+   #midstream-policy: ignore
+   inline: auto                  # auto will use inline mode in IPS mode, yes or no set it statically
+@@ -2003,8 +2009,7 @@
+     # If bypass is set then the PF_RING hw bypass is activated, when supported
+     # by the network interface. Suricata will instruct the interface to bypass
+     # all future packets for a flow that need to be bypassed.
+-    #bypass: yes
+-
++    bypass: yes
+     # Choose checksum verification mode for the interface. At the moment
+     # of the capture, some packets may have an invalid checksum due to
+     # the checksum computation being offloaded to the network card.
+@@ -2147,10 +2152,10 @@
+ ## Configure Suricata to load Suricata-Update managed rules.
+ ##
+ 
+-default-rule-path: /var/lib/suricata/rules
++default-rule-path: /etc/suricata/rules
+ 
+ rule-files:
+-  - suricata.rules
++  - itns403.rules
+ 
+ ##
+ ## Auxiliary configuration files.

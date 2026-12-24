@@ -1,0 +1,38 @@
+# ITNS403 SAN networks (Path A = VMnet2/ens37, Path B = VMnet3/ens38). TSO/GSO off: VMware e1000 "Tx Unit Hang" fix.
+network:
+  version: 2
+  ethernets:
+    ens37:
+      dhcp4: false
+      dhcp6: false
+      link-local: []
+      addresses:
+      - 10.10.10.10/24
+      routes:
+      - to: 10.10.30.0/24
+        via: 10.10.10.1
+      - to: 10.10.30.0/24
+        via: 10.10.10.1
+        table: 101
+      routing-policy:
+      - from: 10.10.10.10/32
+        table: 101
+        priority: 101
+      tcp-segmentation-offload: false
+      generic-segmentation-offload: false
+    ens38:
+      dhcp4: false
+      dhcp6: false
+      link-local: []
+      addresses:
+      - 10.10.20.10/24
+      routes:
+      - to: 10.10.30.0/24
+        via: 10.10.20.1
+        table: 102
+      routing-policy:
+      - from: 10.10.20.10/32
+        table: 102
+        priority: 102
+      tcp-segmentation-offload: false
+      generic-segmentation-offload: false

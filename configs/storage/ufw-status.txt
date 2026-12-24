@@ -1,0 +1,13 @@
+Status: active
+Logging: on (medium)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp on ens33            ALLOW IN    192.168.89.1               # Windows WSL management
+192.168.1.10 10051/tcp on ens37 ALLOW IN    192.168.1.50               # Zabbix active agent
+192.168.1.10 9997/tcp on ens37 ALLOW IN    192.168.1.50               # Splunk log forwarding
+10.10.10.10 3260/tcp on ens37 ALLOW IN    10.10.10.20                # ITNS403 iSCSI Path A client only
+10.10.20.10 3260/tcp on ens38 ALLOW IN    10.10.20.20                # ITNS403 iSCSI Path B client only
+

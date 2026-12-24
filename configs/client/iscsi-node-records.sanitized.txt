@@ -1,0 +1,42 @@
+### node record 10.10.10.10
+node.name = iqn.2026-12.local.itns403:storage.lun0
+node.tpgt = 1
+node.startup = automatic
+iface.iscsi_ifacename = default
+node.session.initial_login_retry_max = 8
+node.session.auth.authmethod = CHAP
+node.session.auth.username = <REDACTED>
+node.session.auth.password = <REDACTED>
+node.session.auth.username_in = <empty>
+node.session.auth.password_in = <empty>
+node.session.timeo.replacement_timeout = 10
+node.conn[0].address = 10.10.10.10
+node.conn[0].startup = manual
+node.conn[0].timeo.logout_timeout = 15
+node.conn[0].timeo.login_timeout = 15
+node.conn[0].timeo.auth_timeout = 45
+node.conn[0].timeo.noop_out_interval = 5
+node.conn[0].timeo.noop_out_timeout = 5
+### node record 10.10.20.10
+node.name = iqn.2026-12.local.itns403:storage.lun0
+node.tpgt = 1
+node.startup = automatic
+iface.iscsi_ifacename = default
+node.session.initial_login_retry_max = 8
+node.session.auth.authmethod = CHAP
+node.session.auth.username = <REDACTED>
+node.session.auth.password = <REDACTED>
+node.session.auth.username_in = <empty>
+node.session.auth.password_in = <empty>
+node.session.timeo.replacement_timeout = 10
+node.conn[0].address = 10.10.20.10
+node.conn[0].startup = manual
+node.conn[0].timeo.logout_timeout = 15
+node.conn[0].timeo.login_timeout = 15
+node.conn[0].timeo.auth_timeout = 45
+node.conn[0].timeo.noop_out_interval = 5
+node.conn[0].timeo.noop_out_timeout = 5
+### initiatorname
+InitiatorName=iqn.2026-12.local.itns403:client01
+### fstab
+/dev/mapper/san_lun0 /mnt/san ext4 _netdev,nofail,x-systemd.requires=open-iscsi.service,x-systemd.requires=multipathd.service 0 2
